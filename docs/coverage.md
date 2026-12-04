@@ -139,14 +139,13 @@ library states the identity per change of numéraire.
 
 ### CRR cash-or-nothing call convergence (2026-12-01)
 
-One `full` entry, `mf-crr-bs-digital-convergence` (`MathFin/Models/Binomial/CRRDigital.lean`),
-contributed by Adam Benenson. The CRR price of a unit cash-or-nothing call with strict exercise
-`S_T > K` tends to `e^{−rT} Φ(d₂)`. The spot, strike, volatility and maturity are positive, and
-every tree with at least one step is assumed arbitrage-free; that holds for every `n > 0` when
-`|r|√T < σ` (`binomialNoArb_crr`), a sufficient condition, not a necessary one. The
-nondegenerate limiting Gaussian assigns zero mass to the boundary of the log-return exercise
-half-line, so the portmanteau theorem gives convergence of the exercise probabilities, and the
-Black–Scholes cash-or-nothing formula identifies the discounted limit.
+One `full` entry, `mf-crr-bs-digital-convergence` (`MathFin/Models/Binomial/BinomialLimit.lean`),
+contributed by Adam Benenson. The value of the unit cash-or-nothing call with strict exercise
+`S_T > K` in the CRR tree converges to the Black–Scholes value of the same contract under the
+Black–Scholes hypotheses and `|r|√T < σ`. The drift bound gives no-arbitrage for every positive
+tree size by `binomialNoArb_crr`. The proof uses the closed-form limit in `CRRDigital.lean`,
+where the nondegenerate limiting Gaussian assigns zero mass to the boundary of the log-return
+exercise half-line and the Portmanteau theorem gives convergence of the exercise probabilities.
 
 ### Recovery non-identifiability and the piecewise-constant hazard curve (2026-12-01)
 
